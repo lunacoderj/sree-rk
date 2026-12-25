@@ -1,0 +1,152 @@
+.brand-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .brand-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .brand-grid-compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+.brand-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 82px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.brand-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(29, 78, 216, 0.3);
+}
+
+.bm {
+  font-family: var(--font-heading);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.bm-samsung {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+}
+
+.bm-oneplus {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.bm-oneplus-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #f50514;
+  color: #f50514;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.bm-xiaomi {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.bm-mi-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #ff6900;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.bm-realme {
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: 0.02em;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 0.32rem 0.75rem;
+  border-radius: 6px;
+}
+
+.bm-oppo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+  color: #046a38;
+}
+
+.bm-vivo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  color: #415fff;
+}
+
+.bm-nokia {
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: 0.16em;
+  color: #124191;
+}
+
+.bm-moto {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #0f172a;
+}
+
+.bm-moto-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #005a9c;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.bm-lenovo {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #fff;
+  background: #e2231a;
+  padding: 0.35rem 0.7rem;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+}

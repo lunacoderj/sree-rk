@@ -1,0 +1,224 @@
+.home-hero {
+  background: var(--navy-950);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* ===== DESKTOP HERO (Exact Match of 2nd Uploaded Image) ===== */
+.hero-desktop-wrap {
+  display: block;
+  background: radial-gradient(circle at 50% 45%, #072255 0%, #041028 72%, #020816 100%);
+}
+
+.hero-desktop-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hero-desktop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-hotspot {
+  position: absolute;
+  top: 71.5%;
+  height: 26%;
+  border-radius: 12px;
+  pointer-events: auto;
+  transition: box-shadow 200ms var(--ease-out), background-color 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.hero-hotspot:hover,
+.hero-hotspot:focus-visible {
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.9), 0 0 22px rgba(14, 165, 233, 0.5);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.hero-action-strip {
+  background: linear-gradient(90deg, #06183a 0%, #0b2658 50%, #06183a 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.25);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.22);
+  padding-block: 0.95rem;
+}
+
+.hero-action-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.hero-action-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.hero-action-copy strong {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.hero-action-copy span {
+  font-size: 0.86rem;
+  color: var(--yellow-300);
+}
+
+.hero-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+/* ===== MOBILE HERO ===== */
+.hero-mobile-wrap {
+  display: none;
+  background: radial-gradient(circle at 50% 0%, #10377d 0%, #071936 52%, #041028 100%);
+  padding-block: 1.6rem 2rem;
+}
+
+@media (max-width: 767px) {
+  .hero-desktop-wrap {
+    display: none;
+  }
+  .hero-mobile-wrap {
+    display: block;
+  }
+}
+
+.hero-mobile-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+
+.hero-mobile-logo {
+  height: 74px;
+  width: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.hero-mobile-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--electric-400);
+}
+
+.hero-mobile-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 6.8vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.hero-mobile-title span {
+  color: var(--yellow-400);
+}
+
+.hero-mobile-desc {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  max-width: 38ch;
+}
+
+.hero-mobile-visual {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  aspect-ratio: 16 / 10;
+}
+
+.hero-mobile-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-mobile-trust {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.2rem;
+}
+
+.hero-mobile-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: left;
+  padding: 0.6rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  line-height: 1.25;
+}
+
+.hero-mobile-trust-item svg {
+  color: var(--yellow-400);
+  flex-shrink: 0;
+}
+
+.hero-mobile-ctas {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.hero-mobile-thumbs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.hero-mobile-thumb-card {
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.hero-mobile-thumb-card img {
+  width: 100%;
+  aspect-ratio: 232 / 264;
+  object-fit: cover;
+}

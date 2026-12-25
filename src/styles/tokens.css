@@ -1,0 +1,63 @@
+:root {
+  /* Brand Palette */
+  --navy-950: #041028;
+  --navy-900: #071936;
+  --navy-800: #0b2447;
+  --navy-700: #113260;
+  --royal-600: #1d4ed8;
+  --royal-500: #2563eb;
+  --electric-500: #0ea5e9;
+  --electric-400: #38bdf8;
+  --cyan-400: #22d3ee;
+  --yellow-500: #f59e0b;
+  --yellow-400: #facc15;
+  --yellow-300: #fde047;
+  --purple-600: #6d28d9;
+  --purple-100: #ede9fe;
+  --whatsapp-green: #25d366;
+  --whatsapp-dark: #16a34a;
+
+  /* Surfaces */
+  --surface-white: #ffffff;
+  --surface-ice: #f0f6ff;
+  --surface-lavender: #f5f3ff;
+  --surface-slate: #f8fafc;
+  --border-subtle: rgba(15, 41, 78, 0.1);
+  --border-strong: rgba(15, 41, 78, 0.18);
+
+  /* Text */
+  --text-primary: #0b1f3a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #cbd5e1;
+
+  /* Typography */
+  --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Multi-layer 3D Shadows */
+  --shadow-sm: 0 2px 8px rgba(7, 25, 54, 0.06), 0 1px 2px rgba(7, 25, 54, 0.04);
+  --shadow-md: 0 10px 28px rgba(7, 25, 54, 0.09), 0 3px 8px rgba(7, 25, 54, 0.05);
+  --shadow-lg: 0 20px 44px rgba(7, 25, 54, 0.14), 0 6px 14px rgba(7, 25, 54, 0.07);
+  --shadow-card-hover: 0 20px 38px rgba(29, 78, 216, 0.15), 0 6px 14px rgba(7, 25, 54, 0.08);
+  --shadow-glow-cyan: 0 0 0 1.5px rgba(56, 189, 248, 0.65), 0 0 24px rgba(14, 165, 233, 0.35);
+
+  /* Layout */
+  --container-max: 1240px;
+  --container-narrow: 920px;
+  --nav-height: 76px;
+  --nav-height-mobile: 66px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 280ms var(--ease-out);
+}

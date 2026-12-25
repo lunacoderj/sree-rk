@@ -1,0 +1,144 @@
+.map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .map-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.map-details-card {
+  margin-top: 1.5rem;
+  background: var(--surface-ice);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-ice .map-details-card,
+.section-lavender .map-details-card {
+  background: var(--surface-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-detail-row {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.map-detail-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(29, 78, 216, 0.1);
+  color: var(--royal-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-detail-row strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.map-detail-row p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+.map-phone-link {
+  color: var(--royal-600);
+  font-weight: 700;
+}
+
+.map-phone-link:hover {
+  text-decoration: underline;
+}
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 520px) {
+  .map-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+.map-note {
+  margin-top: 0.95rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.map-note a {
+  color: var(--royal-600);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.map-frame-wrap {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-ice);
+}
+
+.map-iframe {
+  width: 100%;
+  height: 410px;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .map-iframe {
+    height: 310px;
+  }
+}
+
+.map-fallback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  background: var(--navy-900);
+  color: var(--text-on-dark-muted);
+  font-size: 0.82rem;
+  flex-wrap: wrap;
+}
+
+.map-fallback-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--yellow-400);
+  font-weight: 600;
+}
+
+.map-fallback-bar a:hover {
+  text-decoration: underline;
+}
