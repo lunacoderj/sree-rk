@@ -22,49 +22,26 @@ import { SEOHead } from '../components/seo/SEOHead';
 import { buildBreadcrumbSchema, buildLocalBusinessSchema } from '../components/seo/schema';
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { OptimizedImage } from '../components/common/OptimizedImage';
+import { TiltCard3D } from '../components/common/TiltCard3D';
 import { BrandLogoGrid } from '../components/common/BrandLogoGrid';
 import { Reveal } from '../components/common/Reveal';
 import './InnerPages.css';
 
 const ABOUT_WHY = [
-  {
-    icon: Award,
-    title: 'Android-Certified Technician',
-    desc: 'Technical expertise and certified training focused on safe Android smartphone servicing.',
-  },
-  {
-    icon: Calendar,
-    title: '5+ Years of Experience',
-    desc: 'Practical experience resolving everyday display, battery, charging and board faults.',
-  },
-  {
-    icon: Wallet,
-    title: 'Budget-Friendly Pricing',
-    desc: 'Reasonable repair charges without unnecessary expenses or hidden surprises.',
-  },
-  {
-    icon: Wrench,
-    title: 'Advanced Repair Equipment',
-    desc: 'Dedicated tools including microscope, SMD station, DC supply and LCD separator.',
-  },
-  {
-    icon: Smartphone,
-    title: 'Multiple Mobile Brands',
-    desc: 'Repair support across popular Android manufacturers and varied smartphone models.',
-  },
-  {
-    icon: Clock,
-    title: 'Efficient Service',
-    desc: 'Careful inspection and timely communication throughout the repair process.',
-  },
+  { icon: Award, cls: '', title: 'Certified Android Technician', desc: 'Trained technical expertise dedicated to safe, dependable smartphone repairs.' },
+  { icon: Calendar, cls: 'gold', title: '5+ Years of Experience', desc: 'Practical experience resolving everyday display, battery, charging and board faults.' },
+  { icon: HeartHandshake, cls: 'coral', title: 'Many Happy Customers', desc: 'Trusted by local families and students across Tagarapuvalasa & Visakhapatnam.' },
+  { icon: Wallet, cls: 'emerald', title: 'Budget-Friendly Prices', desc: 'Reasonable, honest charges explained transparently before work begins.' },
+  { icon: Wrench, cls: '', title: 'Advanced Repair Equipment', desc: 'Trinocular microscope, SMD station, DC supply, ultrasonic cleaner & LCD separator.' },
+  { icon: Clock, cls: 'gold', title: 'Careful & Timely Service', desc: 'Thorough testing and clear communication throughout every repair step.' },
 ];
 
 export function AboutPage() {
   return (
     <>
       <SEOHead
-        title="About Sree RK Mobile Service | Mobile Repair in Tagarapuvalasa"
-        description="Learn about Sree RK Mobile Service & Accessories in Tagarapuvalasa, Visakhapatnam. Android-certified technician, 5+ years of experience and budget-friendly mobile repair services."
+        title="About Sree RK Mobile Service | Certified Android Technician in Tagarapuvalasa"
+        description="Meet Sree RK Mobile Service & Accessories in Tagarapuvalasa, Visakhapatnam. Certified Android Technician, 5+ years experience, many happy customers & budget-friendly prices."
         canonicalPath="/about"
         jsonLd={[
           buildLocalBusinessSchema(),
@@ -75,52 +52,54 @@ export function AboutPage() {
         ]}
       />
 
-      {/* Section 01: Split-Layout About Hero */}
       <section className="inner-hero">
+        <div className="orb orb-blue" style={{ top: '-80px', left: '-60px' }} />
+        <div className="orb orb-gold" style={{ bottom: '-70px', right: '-40px' }} />
         <div className="container">
-          <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'About' }]} onDark />
+          <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'About' }]} />
           <div className="inner-hero-grid">
             <div className="inner-hero-content">
-              <span className="section-eyebrow" style={{ color: 'var(--yellow-400)' }}>
-                About Sree RK
-              </span>
-              <h1>Your Trusted Destination for Mobile Repairs</h1>
+              <span className="section-eyebrow gold">About Sree RK</span>
+              <h1>
+                Your Trusted Destination for <span className="text-gradient-vivid">Mobile Repairs</span>
+              </h1>
               <p className="inner-hero-lead">
-                {BUSINESS.name} provides reliable and budget-friendly mobile repair solutions in{' '}
-                {BUSINESS.area}. With an Android-certified technician and over 5 years of experience,
-                we focus on delivering dependable service for different mobile brands and repair
-                requirements.
+                {BUSINESS.name} provides reliable repairs at <strong>budget-friendly prices</strong>{' '}
+                in {BUSINESS.area}. Led by a <strong>Certified Android Technician</strong> with{' '}
+                <strong>5+ years of experience</strong> and <strong>many happy customers</strong>,
+                we treat every smartphone with genuine care.
               </p>
               <div className="inner-hero-ctas">
-                <Link to="/services" className="btn btn-yellow btn-lg">
+                <Link to="/services" className="btn btn-primary btn-lg">
                   Explore Our Services
                   <ArrowRight size={17} aria-hidden="true" />
                 </Link>
-                <Link to="/contact" className="btn btn-outline-light btn-lg">
+                <Link to="/contact" className="btn btn-outline-dark btn-lg">
                   Contact Us
                 </Link>
               </div>
             </div>
 
             <div className="inner-hero-media">
-              <div className="hero-photo-frame">
-                <OptimizedImage
-                  src="/images/technician/technician-workstation.webp"
-                  alt="Android-certified technician seated at his real mobile repair workstation with trinocular microscope"
-                  aspectRatio="4 / 3"
-                  eager
-                  dark
-                  objectPosition="center top"
-                />
-              </div>
+              <TiltCard3D maxTilt={6}>
+                <div className="hero-photo-frame">
+                  <OptimizedImage
+                    src="/images/technician/technician-workstation.webp"
+                    alt="Certified Android Technician seated at his real mobile repair workstation with trinocular microscope"
+                    aspectRatio="4 / 3"
+                    eager
+                    objectPosition="center top"
+                  />
+                </div>
+              </TiltCard3D>
               <div className="floating-badge-row">
                 <span className="hero-float-badge">
                   <Award size={15} aria-hidden="true" />
-                  Android-Certified Technician
+                  Certified Android Technician
                 </span>
                 <span className="hero-float-badge">
                   <Calendar size={15} aria-hidden="true" />
-                  5+ Years of Experience
+                  5+ Years Experience
                 </span>
               </div>
             </div>
@@ -128,115 +107,116 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Section 02: Our Story */}
       <section className="section section-white">
         <div className="container">
           <div className="story-grid">
             <Reveal>
               <div className="story-media-pair">
-                <div className="story-photo-card">
-                  <OptimizedImage
-                    src="/images/shop/repair-bench.webp"
-                    alt="Smartphone repair workbench and diagnostic tools at Sree RK"
-                    aspectRatio="595 / 280"
-                    dark
-                  />
-                </div>
-                <div className="story-photo-card">
-                  <OptimizedImage
-                    src="/images/hero/microscope-workstation.webp"
-                    alt="Precision motherboard inspection under trinocular microscope"
-                    aspectRatio="16 / 9"
-                    dark
-                  />
-                </div>
+                <TiltCard3D maxTilt={4}>
+                  <div className="story-photo-card">
+                    <OptimizedImage
+                      src="/images/shop/indian-shop-interior.webp"
+                      alt="Bright sunlit Sree RK mobile service and accessories shop interior"
+                      aspectRatio="4 / 3"
+                    />
+                  </div>
+                </TiltCard3D>
+                <TiltCard3D maxTilt={4}>
+                  <div className="story-photo-card">
+                    <OptimizedImage
+                      src="/images/shop/indian-customer-trust.webp"
+                      alt="Friendly Indian technician handing repaired smartphone to happy customer"
+                      aspectRatio="4 / 3"
+                    />
+                  </div>
+                </TiltCard3D>
               </div>
             </Reveal>
 
             <Reveal delay={0.08}>
               <div className="story-copy">
                 <span className="section-eyebrow">Our Story</span>
-                <h2 className="section-title">More Than Repairs, We Build Trust.</h2>
+                <h2 className="section-title">
+                  More Than Repairs, <span className="text-gradient-vivid">We Build Trust.</span>
+                </h2>
                 <p>
-                  {BUSINESS.name} is dedicated to helping customers keep their smartphones working
-                  smoothly. Located near Ganesh Theatre on Bheemili Road, Tagarapuvalasa, we provide
-                  mobile repair services for various smartphone brands alongside essential mobile
-                  accessories.
+                  {BUSINESS.name} serves customers across Tagarapuvalasa and Visakhapatnam with a
+                  warm, neighborhood-first approach. Located near Ganesh Theatre on Bheemili Road,
+                  we combine dependable repairs with everyday mobile accessories under one roof.
                 </p>
                 <p>
-                  With more than five years of practical experience and an Android-certified
-                  technician, we aim to make mobile servicing accessible through reasonable pricing,
-                  careful diagnosis and efficient service.
+                  With more than five years of practical experience and a Certified Android
+                  Technician handling diagnostics personally, we focus on clear explanations,
+                  careful workmanship and <strong>budget-friendly prices</strong>.
                 </p>
                 <p>
-                  Whether your phone has a display issue, charging problem, battery issue, software
-                  malfunction or another technical fault, our goal is to identify the problem and
-                  provide a suitable repair solution.
+                  From cracked screens and batteries to charging ports, cameras, audio, software,
+                  water damage and complex motherboard faults — every device receives honest care.
                 </p>
-                <div>
-                  <span className="info-chip">
-                    <MapPin size={15} aria-hidden="true" />
-                    {BUSINESS.area}, {BUSINESS.city}
-                  </span>
-                </div>
+                <span className="info-chip">
+                  <MapPin size={15} aria-hidden="true" />
+                  {BUSINESS.area}, {BUSINESS.city}
+                </span>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Section 03: Experience and Trust Indicators */}
-      <section className="section section-ice">
+      <section className="section section-sky">
         <div className="container">
           <div className="about-stats-grid">
             <Reveal>
-              <div className="about-stat-card">
-                <div className="about-stat-value">5+</div>
-                <div className="about-stat-label">Years</div>
-                <div className="about-stat-sub">Practical repair experience</div>
-              </div>
+              <TiltCard3D>
+                <div className="about-stat-card">
+                  <div className="about-stat-value">5+ Years</div>
+                  <div className="about-stat-label">Experience</div>
+                  <div className="about-stat-sub">Hands-on smartphone servicing</div>
+                </div>
+              </TiltCard3D>
             </Reveal>
             <Reveal delay={0.06}>
-              <div className="about-stat-card">
-                <div className="about-stat-value">Certified</div>
-                <div className="about-stat-label">Technician</div>
-                <div className="about-stat-sub">Android certification</div>
-              </div>
+              <TiltCard3D>
+                <div className="about-stat-card s2">
+                  <div className="about-stat-value">Certified</div>
+                  <div className="about-stat-label">Android Technician</div>
+                  <div className="about-stat-sub">Qualified diagnostic specialist</div>
+                </div>
+              </TiltCard3D>
             </Reveal>
             <Reveal delay={0.12}>
-              <div className="about-stat-card">
-                <div className="about-stat-value">Many</div>
-                <div className="about-stat-label">Happy Customers</div>
-                <div className="about-stat-sub">Local customer trust</div>
-              </div>
+              <TiltCard3D>
+                <div className="about-stat-card s3">
+                  <div className="about-stat-value">Many</div>
+                  <div className="about-stat-label">Happy Customers</div>
+                  <div className="about-stat-sub">Budget-friendly local trust</div>
+                </div>
+              </TiltCard3D>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Section 04: Why Choose Sree RK (Distinct centered cards) */}
-      <section className="section section-white">
+      <section className="section section-sunrise">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-eyebrow">Why Choose Sree RK</span>
+            <span className="section-eyebrow gold">Why Choose Sree RK</span>
             <h2 className="section-title">Dependable Care for Every Device</h2>
-            <p className="section-subtitle">
-              Practical training, honest estimates and specialized workshop tools working together
-              for your smartphone.
-            </p>
           </div>
           <div className="about-why-grid">
             {ABOUT_WHY.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <Reveal key={item.title} delay={(idx % 3) * 0.05}>
-                  <article className="about-why-card">
-                    <div className="about-why-icon">
-                      <Icon size={24} aria-hidden="true" />
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
-                  </article>
+                  <TiltCard3D>
+                    <article className="about-why-card">
+                      <div className={`about-why-icon ${item.cls}`}>
+                        <Icon size={24} aria-hidden="true" />
+                      </div>
+                      <h3>{item.title}</h3>
+                      <p>{item.desc}</p>
+                    </article>
+                  </TiltCard3D>
                 </Reveal>
               );
             })}
@@ -244,20 +224,15 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Section 05: Technical Expertise & Advanced Equipment */}
-      <section className="section section-lavender" id="equipment">
+      <section className="section section-iris" id="equipment">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-eyebrow">Technical Expertise</span>
+            <span className="section-eyebrow violet">Technical Expertise</span>
             <h2 className="section-title">Professional Tools. Precise Repairs.</h2>
-            <p className="section-subtitle">
-              Our workshop is equipped with dedicated tools for accurate diagnosis, clean board
-              handling and careful display servicing.
-            </p>
           </div>
           <div className="equip-grid">
-            {EQUIPMENT.map((item, idx) => (
-              <Reveal key={item.id} delay={idx * 0.05}>
+            {EQUIPMENT.map((item) => (
+              <TiltCard3D key={item.id} maxTilt={6}>
                 <article className="equip-card">
                   <div className="equip-img-frame">
                     <OptimizedImage
@@ -272,59 +247,52 @@ export function AboutPage() {
                     <span>{item.purpose}</span>
                   </div>
                 </article>
-              </Reveal>
+              </TiltCard3D>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 06: Brands We Service */}
       <section className="section section-white">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-eyebrow">Supported Brands</span>
+            <span className="section-eyebrow emerald">
+              <Smartphone size={14} aria-hidden="true" />
+              Supported Brands
+            </span>
             <h2 className="section-title">We Service Multiple Smartphone Brands</h2>
-            <p className="section-subtitle">
-              Contact us with your brand and model number to confirm servicing support and parts
-              availability.
-            </p>
           </div>
           <BrandLogoGrid />
         </div>
       </section>
 
-      {/* Section 07: Our Commitment */}
       <section className="section commitment-band">
         <div className="container">
           <div className="commitment-inner">
-            <span className="section-eyebrow" style={{ color: 'var(--yellow-400)' }}>
-              Our Commitment
-            </span>
             <h2>Your Mobile Deserves the Right Care.</h2>
             <p>
-              We believe quality mobile servicing should be accessible to everyone. Our commitment
-              is to offer reasonable pricing, careful handling, transparent communication and
-              dependable repair solutions for every customer.
+              Quality mobile servicing should be accessible to everyone. Our promise is honest
+              budget-friendly prices, careful handling, transparent updates and dependable repair
+              solutions for every customer.
             </p>
             <div className="commitment-pills">
               <span className="commitment-pill">
                 <CheckCircle2 size={16} aria-hidden="true" />
-                Fair and reasonable pricing
+                Budget-Friendly Prices
               </span>
               <span className="commitment-pill">
                 <ShieldCheck size={16} aria-hidden="true" />
-                Careful device handling
+                Careful Device Handling
               </span>
               <span className="commitment-pill">
                 <HeartHandshake size={16} aria-hidden="true" />
-                Customer-focused service
+                Many Happy Customers
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 08: Final CTA */}
       <section className="section final-cta-section">
         <div className="container">
           <div className="final-cta-box">

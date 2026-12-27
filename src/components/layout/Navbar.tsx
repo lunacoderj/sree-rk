@@ -15,6 +15,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [openForPath, setOpenForPath] = useState<string | null>(null);
   const location = useLocation();
   const routeKey = `${location.pathname}${location.hash}`;
@@ -22,7 +23,12 @@ export function Navbar() {
   const setDrawerOpen = (open: boolean) => setOpenForPath(open ? routeKey : null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -100,6 +106,12 @@ export function Navbar() {
             </button>
           </div>
         </div>
+        <div
+          className="nav-progress-track"
+          aria-hidden="true"
+        >
+          <div className="nav-progress-fill" style={{ width: `${progress}%` }} />
+        </div>
       </header>
 
       <AnimatePresence>
@@ -121,7 +133,7 @@ export function Navbar() {
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="drawer-header">
                 <Link to="/" className="nav-brand" onClick={() => setDrawerOpen(false)}>

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingActions } from './FloatingActions';
+import { GlobalPreloader } from '../common/Skeletons';
 
 interface LayoutProps {
   children: ReactNode;
@@ -17,7 +18,7 @@ export function Layout({ children }: LayoutProps) {
       if (target) {
         setTimeout(() => {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 60);
+        }, 80);
         return;
       }
     }
@@ -26,6 +27,7 @@ export function Layout({ children }: LayoutProps) {
 
   return (
     <div className="site-shell">
+      <GlobalPreloader />
       <a href="#main-content" className="skip-link sr-only">
         Skip to main content
       </a>

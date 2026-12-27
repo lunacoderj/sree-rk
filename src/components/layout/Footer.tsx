@@ -29,6 +29,7 @@ export function Footer() {
 
   return (
     <footer className="site-footer">
+      <div className="footer-ribbon" aria-hidden="true" />
       <div className="container footer-grid">
         <div className="footer-col footer-brand-col">
           <Link to="/" className="footer-brand">
@@ -39,9 +40,9 @@ export function Footer() {
             </div>
           </Link>
           <p className="footer-desc">
-            Reliable and budget-friendly mobile repair services in Tagarapuvalasa, Visakhapatnam.
-            Android-certified technician with over 5 years of experience and advanced repair
-            equipment.
+            Reliable, budget-friendly mobile repair services in Tagarapuvalasa, Visakhapatnam by a{' '}
+            <strong>Certified Android Technician</strong> with <strong>5+ years experience</strong>{' '}
+            and <strong>many happy customers</strong>.
           </p>
           {(BUSINESS.instagramUrl || BUSINESS.facebookUrl) && (
             <div className="footer-socials">
@@ -72,57 +73,40 @@ export function Footer() {
         <div className="footer-col">
           <h3>Quick Links</h3>
           <ul>
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-            <li>
-              <Link to="/about">About Us</Link>
-            </li>
-            <li>
-              <Link to="/services">Services</Link>
-            </li>
-            <li>
-              <Link to="/contact">Contact</Link>
-            </li>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/services">All Services</Link></li>
+            <li><Link to="/contact">Contact</Link></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h3>Our Services</h3>
+          <h3>Repair Services</h3>
           <ul>
-            <li>
-              <Link to="/services#service-display-screen">Display Repair</Link>
-            </li>
-            <li>
-              <Link to="/services#service-battery-replacement">Battery Repair</Link>
-            </li>
-            <li>
-              <Link to="/services#service-charging-port">Charging Repair</Link>
-            </li>
-            <li>
-              <Link to="/services#service-motherboard-ic">Motherboard Repair</Link>
-            </li>
-            <li>
-              <Link to="/services#service-water-damage">Water Damage Service</Link>
-            </li>
+            <li><Link to="/services/display-screen-replacement">Display Replacement</Link></li>
+            <li><Link to="/services/battery-replacement">Battery Replacement</Link></li>
+            <li><Link to="/services/charging-port-repair">Charging Port Repair</Link></li>
+            <li><Link to="/services/camera-repair">Camera Repair</Link></li>
+            <li><Link to="/services/water-damage-service">Water Damage Service</Link></li>
+            <li><Link to="/services/motherboard-ic-level-repair">Motherboard Repair</Link></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h3>Contact</h3>
+          <h3>Contact Us</h3>
           <ul className="footer-contact-list">
             <li>
-              <Phone size={16} aria-hidden="true" />
-              <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+              <span className="fc-icon"><Phone size={15} aria-hidden="true" /></span>
+              <a href={BUSINESS.phoneHref}>+91 {BUSINESS.phoneDisplay}</a>
             </li>
             <li>
-              <MessageCircle size={16} aria-hidden="true" />
+              <span className="fc-icon green"><MessageCircle size={15} aria-hidden="true" /></span>
               <a href={getGeneralWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
                 WhatsApp Enquiry
               </a>
             </li>
             <li>
-              <MapPin size={16} aria-hidden="true" />
+              <span className="fc-icon gold"><MapPin size={15} aria-hidden="true" /></span>
               <a href={BUSINESS.mapsDirectionsUrl} target="_blank" rel="noopener noreferrer">
                 {BUSINESS.streetAddress}, {BUSINESS.area} – {BUSINESS.postalCode}
               </a>
@@ -132,12 +116,8 @@ export function Footer() {
           <div className="footer-legal-links">
             <h4>Legal</h4>
             <ul>
-              <li>
-                <Link to="/privacy-policy">Privacy Policy</Link>
-              </li>
-              <li>
-                <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
-              </li>
+              <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link to="/terms-and-conditions">Terms &amp; Conditions</Link></li>
             </ul>
           </div>
         </div>

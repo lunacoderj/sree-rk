@@ -7,7 +7,6 @@ interface OptimizedImageProps {
   imgClassName?: string;
   aspectRatio?: string;
   eager?: boolean;
-  dark?: boolean;
   objectPosition?: string;
   objectFit?: 'cover' | 'contain';
 }
@@ -19,7 +18,6 @@ export function OptimizedImage({
   imgClassName = '',
   aspectRatio,
   eager = false,
-  dark = false,
   objectPosition = 'center',
   objectFit = 'cover',
 }: OptimizedImageProps) {
@@ -27,15 +25,15 @@ export function OptimizedImage({
 
   return (
     <div
-      className={`opt-img-wrap ${dark ? 'is-dark' : ''} ${className}`}
+      className={`opt-img-wrap ${loaded ? 'has-loaded' : ''} ${className}`}
       style={aspectRatio ? { aspectRatio } : undefined}
     >
-      {!loaded && <span className="opt-img-skeleton" aria-hidden="true" />}
       <img
         src={src}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding={eager ? 'sync' : 'async'}
+        fetchPriority={eager ? 'high' : undefined}
         onLoad={() => setLoaded(true)}
         className={`opt-img ${loaded ? 'is-loaded' : 'is-loading'} ${imgClassName}`}
         style={{ objectPosition, objectFit }}

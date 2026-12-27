@@ -1,0 +1,242 @@
+/* Global Preloader Overlay (Bright Colorful Glass) */
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eff6ff 0%, #f3efff 45%, #fffbeb 100%);
+  transition: opacity 280ms var(--ease-out), visibility 280ms var(--ease-out);
+}
+
+.preloader-overlay.is-fading {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 2rem 2.25rem;
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #ffffff;
+  box-shadow: var(--shadow-3d-lg);
+  text-align: center;
+}
+
+.preloader-ring-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 4px solid #e0f2fe;
+  border-top-color: #2563eb;
+  border-right-color: #f59e0b;
+  border-bottom-color: #10b981;
+  animation: preloaderSpin 0.85s linear infinite;
+}
+
+.preloader-logo {
+  width: 64px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.preloader-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--azure-ink);
+}
+
+.preloader-sub {
+  font-size: 0.8rem;
+  color: var(--cobalt-700);
+  font-weight: 600;
+}
+
+.preloader-bar {
+  width: 190px;
+  height: 6px;
+  border-radius: 999px;
+  background: #dbeafe;
+  overflow: hidden;
+  margin-top: 0.2rem;
+}
+
+.preloader-bar-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #f59e0b, #10b981);
+  background-size: 220% 100%;
+  animation: shimmerRainbow 0.9s linear infinite;
+}
+
+/* Page & Card Skeletons */
+.sk-page {
+  padding-block: 2.5rem 4rem;
+  background: var(--surface-aurora);
+  min-height: 75vh;
+}
+
+.sk-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 860px) {
+  .sk-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sk-hero-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sk-chip {
+  height: 28px;
+  width: 170px;
+  border-radius: 999px;
+}
+
+.sk-title-lg {
+  height: 44px;
+  width: 88%;
+}
+
+.sk-title-md {
+  height: 44px;
+  width: 65%;
+}
+
+.sk-line {
+  height: 15px;
+  border-radius: 8px;
+}
+
+.sk-w-95 { width: 95%; }
+.sk-w-90 { width: 90%; }
+.sk-w-80 { width: 80%; }
+.sk-w-75 { width: 75%; }
+.sk-w-70 { width: 70%; }
+
+.sk-hero-btns {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.sk-btn-sk {
+  height: 48px;
+  width: 155px;
+  border-radius: 999px;
+}
+
+.sk-hero-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+}
+
+.sk-grid-4,
+.sk-inline-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sk-grid-4,
+.sk-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sk-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sk-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .sk-grid-4,
+  .sk-cols-4,
+  .sk-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .sk-grid-4,
+  .sk-cols-4,
+  .sk-cols-3,
+  .sk-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sk-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #ffffff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-3d-sm);
+}
+
+.sk-card-img {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.sk-card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.sk-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.sk-pill {
+  height: 36px;
+  border-radius: 999px;
+}
+
+@keyframes skFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sk-fade-in {
+  animation: skFadeIn 320ms var(--ease-out) both;
+}

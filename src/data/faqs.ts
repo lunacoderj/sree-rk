@@ -18,29 +18,29 @@ export const HOME_FAQS: FaqItem[] = [
   },
   {
     id: 'home-faq-2',
-    question: 'Is the technician Android-certified?',
+    question: 'Is the technician a Certified Android Technician?',
     answer:
-      'Yes, repairs at Sree RK Mobile Service & Accessories are handled by an Android-certified technician focused on careful diagnostics and safe device handling.',
+      'Yes, every repair at Sree RK Mobile Service & Accessories is handled by a Certified Android Technician focused on careful diagnostics and safe device handling.',
     link: { label: 'Learn more about us', to: '/about' },
   },
   {
     id: 'home-faq-3',
     question: 'How many years of experience does the technician have?',
     answer:
-      'Our technician brings over 5 years of practical experience handling everyday smartphone faults as well as component-level repair requirements.',
+      'Our technician brings over 5 years of practical experience and has served many happy customers across Tagarapuvalasa and Visakhapatnam.',
   },
   {
     id: 'home-faq-4',
     question: 'Are the repair charges budget-friendly?',
     answer:
-      'We aim to offer reasonable, budget-friendly repair charges compared with typical servicing options. Final estimates depend on the device model, actual fault and spare-parts availability.',
+      'Yes! We keep all our services at budget-friendly prices without unnecessary expenses. We explain your estimated cost transparently after quick inspection before starting work.',
   },
   {
     id: 'home-faq-5',
-    question: 'Do you provide motherboard and IC-level repairs?',
+    question: 'Can I see how each repair service is performed?',
     answer:
-      'Yes. We perform motherboard diagnosis, SMD rework and IC-level troubleshooting using specialized equipment such as a trinocular microscope, DC power supply and rework station, subject to technical feasibility.',
-    link: { label: 'View motherboard repair details', to: '/services#service-motherboard-ic' },
+      'Yes! Every service has its own detailed guide page explaining symptoms, our exact step-by-step repair procedure, tools used and care tips.',
+    link: { label: 'View step-by-step motherboard repair', to: '/services/motherboard-ic-level-repair' },
   },
   {
     id: 'home-faq-6',
@@ -52,7 +52,7 @@ export const HOME_FAQS: FaqItem[] = [
     id: 'home-faq-7',
     question: 'Can I enquire through WhatsApp?',
     answer:
-      'Yes. You can click any WhatsApp enquiry button on this site to send your mobile brand, model and problem directly to 9885951833 before visiting the shop.',
+      'Yes. Click any WhatsApp enquiry button on this site to send your mobile brand, model and problem directly to 9885951833 before visiting the shop.',
     link: { label: 'Open enquiry form', to: '/contact' },
   },
   {
@@ -73,39 +73,39 @@ export const SERVICES_FAQS: FaqItem[] = [
   },
   {
     id: 'svc-faq-2',
-    question: 'Do you provide display replacement?',
+    question: 'Can I check how each repair service is done?',
     answer:
-      'Yes, display inspection and replacement services are available for supported mobile models, subject to spare-parts availability.',
+      'Yes! Click "How We Do It" on any service card to open its full step-by-step repair detail page.',
   },
   {
     id: 'svc-faq-3',
-    question: 'Are your mobile repair charges affordable?',
+    question: 'Are your mobile repair charges budget-friendly?',
     answer:
-      'We aim to provide budget-friendly repair solutions. Charges depend on the device model and the actual repair requirement after inspection.',
+      'Yes! We focus on honest, budget-friendly prices. Exact estimates depend on your device model and actual inspection findings.',
   },
   {
     id: 'svc-faq-4',
     question: 'How long does mobile repair take?',
     answer:
-      'Repair time depends on the nature of the issue, device model, diagnostic complexity and spare-parts availability. We share an estimated timeframe after inspecting your device.',
+      'Repair time depends on the issue, device model, diagnostic complexity and spare-parts availability. We share an estimated timeframe after inspecting your device.',
   },
   {
     id: 'svc-faq-5',
     question: 'Do you repair motherboard problems?',
     answer:
-      'We provide motherboard and IC-level repair services, subject to technical diagnosis under our microscope and power testing setup.',
+      'Yes — we provide motherboard and IC-level repair using our trinocular microscope, DC power supply and SMD rework station.',
   },
   {
     id: 'svc-faq-6',
     question: 'Do you repair water-damaged phones?',
     answer:
-      'Yes, water-damage inspection, ultrasonic cleaning and repair assessment are available. Bringing the phone in promptly improves diagnostic outcomes.',
+      'Yes, water-damage inspection, ultrasonic cleaning and repair assessment are available. Bringing the phone in promptly improves recovery chances.',
   },
   {
     id: 'svc-faq-7',
-    question: 'Can I enquire through WhatsApp?',
+    question: 'Is the technician Android-certified?',
     answer:
-      'Yes. Click Enquire Now on any service card to open WhatsApp with your selected service prefilled, or use our enquiry form below.',
+      'Yes! Our Certified Android Technician has 5+ years of experience and has served many happy customers.',
   },
   {
     id: 'svc-faq-8',
@@ -138,7 +138,7 @@ export const CONTACT_FAQS: FaqItem[] = [
     id: 'ct-faq-4',
     question: 'Are repair charges budget-friendly?',
     answer:
-      'We aim to provide reliable mobile repair services at affordable and reasonable prices based on the actual fault.',
+      'Yes! We aim to keep all repairs at honest, budget-friendly prices based on the actual fault.',
   },
   {
     id: 'ct-faq-5',
@@ -156,12 +156,12 @@ export const CONTACT_FAQS: FaqItem[] = [
     id: 'ct-faq-7',
     question: 'Do you provide advanced mobile repairs?',
     answer:
-      'Yes. We handle different repair requirements, including motherboard and IC-level repairs.',
+      'Yes. We handle motherboard and IC-level repairs, ultrasonic water damage cleaning and more.',
   },
   {
     id: 'ct-faq-8',
     question: 'Is the technician certified?',
     answer:
-      'The service is handled by an Android Certified Technician with more than five years of experience.',
+      'Yes! Servicing is handled by a Certified Android Technician with 5+ years of experience and many happy customers.',
   },
 ];

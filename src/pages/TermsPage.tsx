@@ -37,7 +37,7 @@ export function TermsPage() {
         ])}
       />
 
-      <section className="section section-ice" style={{ paddingBottom: '2.5rem' }}>
+      <section className="section section-sky" style={{ paddingBottom: '2.5rem' }}>
         <div className="container">
           <Breadcrumb
             items={[{ label: 'Home', to: '/' }, { label: 'Terms & Conditions' }]}

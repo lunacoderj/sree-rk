@@ -15,10 +15,10 @@ export const BUSINESS = {
     'Ganesh Theatre, Bheemili Road, Tagarapuvalasa – 531162, Visakhapatnam, Andhra Pradesh',
   shortAddress: 'Ganesh Theatre, Bheemili Road, Tagarapuvalasa – 531162',
   experience: '5+ Years',
-  certification: 'Android Certified Technician',
+  certification: 'Certified Android Technician',
   siteUrl: 'https://sreerkmobileservice.com',
   ogImage: '/images/brand/og-image.jpg',
-  logo: '/images/brand/sree-rk-logo.png',
+  logo: '/images/brand/sree-rk-logo.webp',
   // Google Maps embed & directions using exact business address
   // Replace place URL with verified Google Business Profile link before production launch
   mapsQuery:
@@ -33,5 +33,5 @@ export const BUSINESS = {
   googleReviewUrl: '',
   instagramUrl: '',
   facebookUrl: '',
-  lastUpdated: '25 December 2026',
+  lastUpdated: '27 December 2026',
 } as const;

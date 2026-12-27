@@ -1,5 +1,5 @@
 import { BUSINESS } from '../../data/business';
-import { SERVICES } from '../../data/services';
+import { SERVICES, type ServiceItem } from '../../data/services';
 import type { FaqItem } from '../../data/faqs';
 
 export function buildLocalBusinessSchema() {
@@ -8,11 +8,10 @@ export function buildLocalBusinessSchema() {
     '@type': 'LocalBusiness',
     name: BUSINESS.name,
     description:
-      'Budget-friendly mobile repair services in Tagarapuvalasa, Visakhapatnam by an Android-certified technician with over 5 years of experience and advanced repair equipment.',
+      'Budget-friendly mobile repair services in Tagarapuvalasa, Visakhapatnam by a Certified Android Technician with 5+ years of experience and many happy customers.',
     url: BUSINESS.siteUrl,
     telephone: `+91${BUSINESS.phoneDisplay}`,
     image: `${BUSINESS.siteUrl}${BUSINESS.ogImage}`,
-    priceRange: '₹',
     address: {
       '@type': 'PostalAddress',
       streetAddress: BUSINESS.streetAddress,
@@ -54,6 +53,7 @@ export function buildServicesSchema() {
         '@type': 'Service',
         name: service.title,
         description: service.shortDescription,
+        url: `${BUSINESS.siteUrl}/services/${service.slug}`,
         areaServed: 'Tagarapuvalasa, Visakhapatnam',
         provider: {
           '@type': 'LocalBusiness',
@@ -63,6 +63,50 @@ export function buildServicesSchema() {
       },
     })),
   };
+}
+
+export function buildServiceDetailSchema(service: ServiceItem) {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: service.title,
+      description: service.detailedDescription,
+      image: `${BUSINESS.siteUrl}${service.image}`,
+      url: `${BUSINESS.siteUrl}/services/${service.slug}`,
+      areaServed: 'Tagarapuvalasa, Visakhapatnam',
+      provider: {
+        '@type': 'LocalBusiness',
+        name: BUSINESS.name,
+        telephone: `+91${BUSINESS.phoneDisplay}`,
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: BUSINESS.streetAddress,
+          addressLocality: BUSINESS.area,
+          addressRegion: BUSINESS.state,
+          postalCode: BUSINESS.postalCode,
+          addressCountry: BUSINESS.country,
+        },
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: `How ${service.title} is Done at ${BUSINESS.shortName}`,
+      description: service.shortDescription,
+      step: service.howWeDoIt.map((s, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        name: s.title,
+        text: s.detail,
+      })),
+    },
+    buildBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+      { name: service.title, path: `/services/${service.slug}` },
+    ]),
+  ];
 }
 
 export function buildFaqSchema(faqs: FaqItem[]) {

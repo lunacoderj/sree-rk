@@ -5,12 +5,13 @@ import {
   Wallet,
   Wrench,
   Smartphone,
-  Clock,
+  HeartHandshake,
   CheckCircle2,
   MessageCircle,
   Phone,
   Navigation,
   ArrowDown,
+  ArrowRight,
   ShoppingBag,
 } from 'lucide-react';
 import { BUSINESS } from '../data/business';
@@ -28,27 +29,29 @@ import {
 import { Breadcrumb } from '../components/common/Breadcrumb';
 import { ServiceIcon } from '../components/common/ServiceIcon';
 import { OptimizedImage } from '../components/common/OptimizedImage';
+import { TiltCard3D } from '../components/common/TiltCard3D';
 import { BrandLogoGrid } from '../components/common/BrandLogoGrid';
 import { FaqAccordion } from '../components/common/FaqAccordion';
 import { EnquiryForm } from '../components/common/EnquiryForm';
 import { Reveal } from '../components/common/Reveal';
+import { SkeletonReveal } from '../components/common/Skeletons';
 import './InnerPages.css';
 
 const PROCESS_STEPS = [
-  { num: '01', title: 'Tell Us Your Problem', desc: 'Contact us through WhatsApp, phone or visit the shop.' },
-  { num: '02', title: 'Device Inspection', desc: 'Our technician checks the device to identify the actual fault.' },
-  { num: '03', title: 'Repair Estimate', desc: 'Understand repair requirements, estimated cost and parts availability.' },
-  { num: '04', title: 'Professional Repair', desc: 'Repair work begins only after your clear approval.' },
-  { num: '05', title: 'Testing & Delivery', desc: 'Device is tested carefully before delivery or collection.' },
+  { num: '01', title: 'Tell Us Your Problem', desc: 'Contact us via WhatsApp, phone or visit the shop.' },
+  { num: '02', title: 'Device Inspection', desc: 'Our Certified Android Technician identifies the actual fault.' },
+  { num: '03', title: 'Budget Estimate', desc: 'Clear budget-friendly estimate and parts update.' },
+  { num: '04', title: 'Expert Repair', desc: 'Work starts only after your full approval.' },
+  { num: '05', title: 'Testing & Delivery', desc: 'Careful testing across key functions before handover.' },
 ];
 
 const SERVICES_WHY = [
-  { icon: Award, title: 'Android-Certified Technician', sub: 'Trained diagnostic servicing' },
-  { icon: Calendar, title: '5+ Years of Experience', sub: 'Hands-on repair background' },
-  { icon: Wallet, title: 'Budget-Friendly Charges', sub: 'Reasonable service pricing' },
-  { icon: Wrench, title: 'Advanced Repair Equipment', sub: 'Microscope & IC-level tools' },
+  { icon: Award, title: 'Certified Android Technician', sub: 'Trained diagnostic servicing' },
+  { icon: Calendar, title: '5+ Years Experience', sub: 'Proven hands-on expertise' },
+  { icon: HeartHandshake, title: 'Many Happy Customers', sub: 'Trusted local neighborhood care' },
+  { icon: Wallet, title: 'Budget-Friendly Prices', sub: 'Honest, transparent estimates' },
+  { icon: Wrench, title: 'Advanced Repair Equipment', sub: 'Microscope & IC-level setup' },
   { icon: Smartphone, title: 'Multiple Smartphone Brands', sub: 'Broad Android brand support' },
-  { icon: Clock, title: 'Efficient Service Delivery', sub: 'Status updates at every stage' },
 ];
 
 export function ServicesPage() {
@@ -56,7 +59,7 @@ export function ServicesPage() {
     <>
       <SEOHead
         title="Mobile Repair Services in Tagarapuvalasa | Sree RK Mobile Service"
-        description="Looking for mobile repair in Tagarapuvalasa? Sree RK offers display, battery, charging, camera, audio, motherboard, software and water damage repair services with an Android-certified technician."
+        description="Explore all 8 mobile repair services with step-by-step repair guides in Tagarapuvalasa. Certified Android Technician, 5+ years experience, many happy customers & budget-friendly prices."
         canonicalPath="/services"
         jsonLd={[
           buildLocalBusinessSchema(),
@@ -69,39 +72,42 @@ export function ServicesPage() {
         ]}
       />
 
-      {/* Section 01: Services Hero */}
       <section className="inner-hero">
+        <div className="orb orb-violet" style={{ top: '-70px', right: '-60px' }} />
+        <div className="orb orb-blue" style={{ bottom: '-80px', left: '-50px' }} />
         <div className="container">
-          <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Services' }]} onDark />
+          <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Services' }]} />
           <div className="inner-hero-grid">
             <div className="inner-hero-content">
-              <span className="section-eyebrow" style={{ color: 'var(--yellow-400)' }}>
-                Our Mobile Repair Services
-              </span>
-              <h1>Your Mobile Problem. Our Repair Expertise.</h1>
-              <p className="inner-hero-subhead">All Types of Mobiles Are Repaired Here.</p>
+              <span className="section-eyebrow violet">Our Mobile Repair Services</span>
+              <h1>
+                Your Mobile Problem.{' '}
+                <span className="text-gradient-vivid">Our Repair Expertise.</span>
+              </h1>
+              <p className="inner-hero-subhead">
+                All Types of Mobiles · Step-by-Step Repair Guides · Budget-Friendly Prices
+              </p>
               <p className="inner-hero-lead">
-                Professional mobile servicing with an Android-certified technician, 5+ years of
-                experience, advanced diagnostic equipment and budget-friendly charges in{' '}
-                {BUSINESS.area}.
+                Explore how each service is performed by our <strong>Certified Android Technician</strong>{' '}
+                with <strong>5+ years of experience</strong> and <strong>many happy customers</strong>.
               </p>
               <div className="inner-hero-highlights">
                 <span className="hero-pill">
                   <Award size={14} aria-hidden="true" />
-                  Android Certified
+                  Certified Android Tech
                 </span>
                 <span className="hero-pill">
                   <Calendar size={14} aria-hidden="true" />
                   5+ Years Experience
                 </span>
-                <span className="hero-pill">
+                <span className="hero-pill gold">
                   <Wallet size={14} aria-hidden="true" />
-                  Budget Friendly
+                  Budget-Friendly Prices
                 </span>
               </div>
               <div className="inner-hero-ctas">
-                <a href="#repair-categories" className="btn btn-yellow btn-lg">
-                  Explore Repair Services
+                <a href="#repair-categories" className="btn btn-primary btn-lg">
+                  Browse All 8 Services
                   <ArrowDown size={17} aria-hidden="true" />
                 </a>
                 <a
@@ -116,87 +122,89 @@ export function ServicesPage() {
               </div>
             </div>
 
-            <div className="inner-hero-media">
+            <TiltCard3D maxTilt={6}>
               <div className="hero-photo-frame">
                 <OptimizedImage
-                  src="/images/hero/microscope-workstation.webp"
-                  alt="Precision smartphone motherboard repair under trinocular microscope"
-                  aspectRatio="16 / 10"
+                  src="/images/services/motherboard-ic.webp"
+                  alt="Indian technician performing motherboard repair under trinocular microscope"
+                  aspectRatio="4 / 3"
                   eager
-                  dark
                 />
               </div>
-            </div>
+            </TiltCard3D>
           </div>
         </div>
       </section>
 
-      {/* Section 02: 8 Mobile Repair Categories (Cropped 1st image banners) */}
-      <section className="section section-ice" id="repair-categories">
+      <section className="section section-sky" id="repair-categories">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-eyebrow">Repair Categories</span>
-            <h2 className="section-title">Eight Core Mobile Repair Services</h2>
+            <span className="section-eyebrow">8 Core Categories</span>
+            <h2 className="section-title">Choose Your Repair Service</h2>
             <p className="section-subtitle">
-              Select your issue to inspect common symptoms or send a direct WhatsApp enquiry with
-              your service prefilled.
+              Tap <strong>Full Repair Steps</strong> to open the dedicated detail page showing
+              exactly how we perform that service — always at <strong>budget-friendly prices</strong>.
             </p>
           </div>
 
-          <div className="svc-cat-grid">
-            {SERVICES.map((svc, idx) => (
-              <Reveal key={svc.id} delay={(idx % 4) * 0.04}>
-                <article className="svc-cat-card">
-                  <div className="svc-cat-media">
-                    <OptimizedImage
-                      src={svc.bgImage}
-                      alt={`${svc.title} service banner`}
-                      aspectRatio="512 / 376"
-                      dark
-                    />
-                    <span className="svc-cat-badge">
-                      <ServiceIcon name={svc.icon} size={18} />
-                    </span>
-                  </div>
-                  <div className="svc-cat-body">
-                    <h3>{svc.title}</h3>
-                    <p>{svc.shortDescription}</p>
-                    <ul className="svc-symptom-list">
-                      {svc.symptoms.slice(0, 3).map((sym) => (
-                        <li key={sym}>
-                          <CheckCircle2 size={13} aria-hidden="true" />
-                          <span>{sym}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="svc-card-btns">
-                      <a
-                        href={getServiceWhatsAppUrl(svc.whatsappServiceLabel)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-whatsapp btn-sm btn-full"
-                      >
-                        <MessageCircle size={14} aria-hidden="true" />
-                        Enquire Now
-                      </a>
-                      <a href={`#service-${svc.slug}`} className="btn btn-outline-dark btn-sm btn-full">
-                        View Details
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <SkeletonReveal delayMs={240} cards={4}>
+            <div className="svc-cat-grid">
+              {SERVICES.map((svc, idx) => (
+                <Reveal key={svc.id} delay={(idx % 4) * 0.04}>
+                  <TiltCard3D>
+                    <article className="svc-cat-card">
+                      <div style={{ height: 5, background: svc.gradient }} />
+                      <div className="svc-cat-media">
+                        <OptimizedImage src={svc.image} alt={svc.title} aspectRatio="4 / 3" />
+                        <span className="svc-cat-badge" style={{ background: svc.gradient }}>
+                          <ServiceIcon name={svc.icon} size={18} />
+                        </span>
+                      </div>
+                      <div className="svc-cat-body">
+                        <h3>{svc.title}</h3>
+                        <p>{svc.shortDescription}</p>
+                        <ul className="svc-symptom-list">
+                          {svc.symptoms.slice(0, 3).map((sym) => (
+                            <li key={sym}>
+                              <CheckCircle2 size={13} aria-hidden="true" />
+                              <span>{sym}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="svc-card-btns">
+                          <Link
+                            to={`/services/${svc.slug}`}
+                            className="btn btn-primary btn-sm btn-full"
+                          >
+                            Full Repair Steps
+                            <ArrowRight size={14} aria-hidden="true" />
+                          </Link>
+                          <a
+                            href={getServiceWhatsAppUrl(svc.whatsappServiceLabel)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-whatsapp btn-sm btn-full"
+                          >
+                            <MessageCircle size={14} aria-hidden="true" />
+                            Enquire Now
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  </TiltCard3D>
+                </Reveal>
+              ))}
+            </div>
+          </SkeletonReveal>
         </div>
       </section>
 
-      {/* Section 03: Detailed Alternating Repair Services */}
+      {/* Alternating Service Highlights Linking to Full Detail Pages */}
       <div id="detailed-services">
         {SERVICES.map((svc, idx) => {
           const isReverse = idx % 2 === 1;
           const surface =
-            idx % 3 === 0 ? 'section-white' : idx % 3 === 1 ? 'section-lavender' : 'section-ice';
+            idx % 3 === 0 ? 'section-white' : idx % 3 === 1 ? 'section-iris' : 'section-sunrise';
           return (
             <section
               key={svc.id}
@@ -206,15 +214,10 @@ export function ServicesPage() {
               <div className="container">
                 <div className="svc-detail-grid">
                   <Reveal className="svc-detail-media">
-                    <OptimizedImage
-                      src={svc.bgImage}
-                      alt={`${svc.title} — ${svc.shortDescription}`}
-                      aspectRatio="512 / 376"
-                      dark
-                    />
+                    <OptimizedImage src={svc.image} alt={svc.title} aspectRatio="4 / 3" />
                   </Reveal>
 
-                  <Reveal delay={0.07} className="svc-detail-copy">
+                  <Reveal delay={0.06} className="svc-detail-copy">
                     <span className="section-eyebrow">
                       <ServiceIcon name={svc.icon} size={15} />
                       Service 0{idx + 1}
@@ -229,18 +232,18 @@ export function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-                    <p className="svc-caveat">
-                      Repair feasibility, turnaround time and estimated charges depend on your
-                      device model, actual fault diagnosis and spare-parts availability.
-                    </p>
-                    <div>
+                    <div className="svc-detail-btns">
+                      <Link to={`/services/${svc.slug}`} className="btn btn-primary">
+                        See How We Do It ({svc.howWeDoIt.length} Steps)
+                        <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
                       <a
                         href={getServiceWhatsAppUrl(svc.whatsappServiceLabel)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn-whatsapp"
                       >
-                        <MessageCircle size={17} aria-hidden="true" />
+                        <MessageCircle size={16} aria-hidden="true" />
                         {svc.ctaLabel}
                       </a>
                     </div>
@@ -252,98 +255,89 @@ export function ServicesPage() {
         })}
       </div>
 
-      {/* Accessories Showcase Band */}
-      <section className="section section-white" id="accessories">
+      {/* Accessories Showcase */}
+      <section className="section section-mint" id="accessories">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-eyebrow">
+            <span className="section-eyebrow emerald">
               <ShoppingBag size={14} aria-hidden="true" />
               Mobile Accessories
             </span>
             <h2 className="section-title">All Types of Mobile Accessories Available</h2>
             <p className="section-subtitle">
-              Visit our store near Ganesh Theatre for everyday mobile essentials alongside expert
-              repairs.
+              Visit our store near Ganesh Theatre for everyday mobile essentials alongside friendly,
+              budget-friendly repairs.
             </p>
           </div>
           <div className="accessories-grid">
-            <div className="accessories-banner-card">
-              <img
-                src="/images/accessories/accessories-bench.webp"
-                alt="Headphones, wireless earbuds, chargers, cables, phone stand, cases and tempered glass"
-                loading="lazy"
-              />
-              <p>Chargers, Cables, Earbuds, Headphones, Phone Stands &amp; Covers</p>
-            </div>
-            <div className="accessories-banner-card">
-              <img
-                src="/images/accessories/accessories-lineup.webp"
-                alt="Power banks, cases, screen guards, adapters and Bluetooth speakers"
-                loading="lazy"
-              />
-              <p>Power Banks, Protective Cases, Tempered Glass &amp; Audio Accessories</p>
-            </div>
+            <TiltCard3D maxTilt={4}>
+              <div className="accessories-banner-card">
+                <img
+                  src="/images/accessories/accessories-bench.webp"
+                  alt="Headphones, wireless earbuds, chargers, cables, phone stand, cases and tempered glass"
+                  loading="lazy"
+                />
+                <p>Chargers, Cables, Earbuds, Headphones, Phone Stands &amp; Covers</p>
+              </div>
+            </TiltCard3D>
+            <TiltCard3D maxTilt={4}>
+              <div className="accessories-banner-card">
+                <img
+                  src="/images/accessories/accessories-lineup.webp"
+                  alt="Power banks, cases, screen guards, adapters and Bluetooth speakers"
+                  loading="lazy"
+                />
+                <p>Power Banks, Protective Cases, Tempered Glass &amp; Audio Accessories</p>
+              </div>
+            </TiltCard3D>
           </div>
         </div>
       </section>
 
-      {/* Section 04: Advanced Repair Equipment */}
-      <section className="section section-lavender" id="equipment-section">
+      <section className="section section-iris" id="equipment-section">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-eyebrow">Technical Setup</span>
-            <h2 className="section-title">Advanced Equipment for Precision Mobile Repairs.</h2>
-            <p className="section-subtitle">
-              Dedicated hardware tools supporting accurate fault finding and clean component-level
-              work.
-            </p>
+            <span className="section-eyebrow violet">Technical Setup</span>
+            <h2 className="section-title">Advanced Equipment for Precision Repairs.</h2>
           </div>
           <div className="equip-grid">
             {EQUIPMENT.map((item) => (
-              <article key={item.id} className="equip-card">
-                <div className="equip-img-frame">
-                  <OptimizedImage
-                    src={item.image}
-                    alt={item.name}
-                    aspectRatio="380 / 320"
-                    objectFit="contain"
-                  />
-                </div>
-                <div className="equip-body">
-                  <h3>{item.name}</h3>
-                  <span>{item.purpose}</span>
-                </div>
-              </article>
+              <TiltCard3D key={item.id} maxTilt={6}>
+                <article className="equip-card">
+                  <div className="equip-img-frame">
+                    <OptimizedImage
+                      src={item.image}
+                      alt={item.name}
+                      aspectRatio="380 / 320"
+                      objectFit="contain"
+                    />
+                  </div>
+                  <div className="equip-body">
+                    <h3>{item.name}</h3>
+                    <span>{item.purpose}</span>
+                  </div>
+                </article>
+              </TiltCard3D>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 05: Supported Mobile Brands */}
       <section className="section section-white">
         <div className="container">
           <div className="section-heading centered">
             <span className="section-eyebrow">Brands We Support</span>
-            <h2 className="section-title">Multiple Brands. One Trusted Repair Destination.</h2>
-            <p className="section-subtitle">
-              From popular Android smartphones to different mobile models, we provide repair support
-              across multiple brands. Contact us to confirm service availability for your device.
-            </p>
+            <h2 className="section-title">Multiple Brands. One Trusted Shop.</h2>
           </div>
           <BrandLogoGrid />
         </div>
       </section>
 
-      {/* Section 06: Our Repair Process (Horizontal desktop / Vertical mobile) */}
-      <section className="section section-navy">
+      <section className="section section-sunrise">
         <div className="container">
           <div className="section-heading centered">
-            <span className="section-eyebrow">How We Work</span>
+            <span className="section-eyebrow gold">How We Work</span>
             <h2 className="section-title">Our Repair Process</h2>
-            <p className="section-subtitle">
-              Repair duration depends on the issue and spare-parts availability — we always keep you
-              informed before proceeding.
-            </p>
           </div>
           <div className="svc-timeline">
             {PROCESS_STEPS.map((step) => (
@@ -359,12 +353,11 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* Section 07: Why Choose Our Services (Distinct left-accent layout) */}
-      <section className="section section-ice">
+      <section className="section section-sky">
         <div className="container">
           <div className="section-heading centered">
             <span className="section-eyebrow">Why Choose Us</span>
-            <h2 className="section-title">Trusted Repair Quality at Budget-Friendly Prices</h2>
+            <h2 className="section-title">Quality Service at Budget-Friendly Prices</h2>
           </div>
           <div className="svc-why-grid">
             {SERVICES_WHY.map((item) => {
@@ -383,12 +376,11 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* General Service Enquiry Form (WhatsApp direct) */}
       <section className="section section-white" id="service-enquiry">
         <div className="container">
           <div className="enquiry-split">
             <div className="enquiry-aside">
-              <span className="section-eyebrow">Quick Enquiry</span>
+              <span className="section-eyebrow emerald">Quick Enquiry</span>
               <h2 className="section-title">Need a Quick Repair Estimate?</h2>
               <p className="section-subtitle">
                 Share your smartphone brand, model and problem. Submitting opens WhatsApp directly
@@ -397,20 +389,20 @@ export function ServicesPage() {
               <ul className="enquiry-aside-points">
                 <li>
                   <CheckCircle2 size={17} aria-hidden="true" />
-                  <span>Direct communication with our Android-certified technician.</span>
+                  <span>Direct communication with our Certified Android Technician.</span>
                 </li>
                 <li>
                   <CheckCircle2 size={17} aria-hidden="true" />
-                  <span>Honest estimate guidance before you visit the shop.</span>
+                  <span>Honest budget-friendly estimate before you visit.</span>
                 </li>
                 <li>
                   <CheckCircle2 size={17} aria-hidden="true" />
                   <span>
-                    Prefer talking? Call{' '}
-                    <a href={BUSINESS.phoneHref} style={{ color: 'var(--royal-600)', fontWeight: 700 }}>
+                    Prefer calling?{' '}
+                    <a href={BUSINESS.phoneHref} style={{ color: 'var(--cobalt-700)', fontWeight: 700 }}>
                       {BUSINESS.phoneDisplay}
                     </a>{' '}
-                    or <Link to="/contact" style={{ color: 'var(--royal-600)', fontWeight: 600 }}>visit Contact page</Link>.
+                    or <Link to="/contact" style={{ color: 'var(--cobalt-700)', fontWeight: 600 }}>visit Contact page</Link>.
                   </span>
                 </li>
               </ul>
@@ -421,28 +413,26 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* Section 08: Services FAQ */}
-      <section className="section section-lavender">
+      <section className="section section-iris">
         <div className="container-narrow">
           <div className="section-heading centered">
-            <span className="section-eyebrow">FAQ</span>
+            <span className="section-eyebrow violet">FAQ</span>
             <h2 className="section-title">Services Frequently Asked Questions</h2>
           </div>
           <FaqAccordion items={SERVICES_FAQS} />
         </div>
       </section>
 
-      {/* Section 09: Final CTA */}
       <section className="section final-cta-section">
         <div className="container">
           <div className="final-cta-box">
             <div className="final-cta-tags">
               <span className="final-cta-tag">Call: {BUSINESS.phoneDisplay}</span>
-              <span className="final-cta-tag">{BUSINESS.area}</span>
+              <span className="final-cta-tag">Budget-Friendly Prices</span>
             </div>
             <h2>Mobile Problems? Let&apos;s Fix Them!</h2>
             <p>
-              Experienced technician. Advanced equipment. Budget-friendly mobile repair services at{' '}
+              Certified Android Technician · 5+ Years Experience · Many Happy Customers at{' '}
               {BUSINESS.name}.
             </p>
             <div className="final-cta-buttons">

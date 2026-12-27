@@ -1,17 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import useEmblaCarousel from 'embla-carousel-react';
-import { ChevronLeft, ChevronRight, MessageCircle, Images } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Images, MessageCircle } from 'lucide-react';
 import { DESKTOP_CAROUSEL_SLIDES, MOBILE_CAROUSEL_SLIDES } from '../../data/carousels';
-import { getServiceWhatsAppUrl } from '../../utils/whatsapp';
+import { getGeneralWhatsAppUrl } from '../../utils/whatsapp';
 import { OptimizedImage } from '../common/OptimizedImage';
+import { TiltCard3D } from '../common/TiltCard3D';
 import './DualCarousel.css';
 
 function DesktopCarousel() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
-    align: 'start',
-    slidesToScroll: 1,
-  });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const onSelect = useCallback(() => {
@@ -67,28 +65,34 @@ function DesktopCarousel() {
         <div className="embla__container">
           {DESKTOP_CAROUSEL_SLIDES.map((slide) => (
             <article key={slide.id} className="embla__slide dc-slide-desktop">
-              <div className="dc-card">
-                <OptimizedImage
-                  src={slide.image}
-                  alt={slide.alt}
-                  aspectRatio="16 / 9"
-                  dark
-                  className="dc-card-media"
-                />
-                <div className="dc-card-body">
-                  <h3>{slide.title}</h3>
-                  <p>{slide.caption}</p>
-                  <a
-                    href={getServiceWhatsAppUrl(slide.serviceQuery ?? slide.title)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="dc-card-link"
-                  >
-                    <MessageCircle size={15} aria-hidden="true" />
-                    Enquire on WhatsApp
-                  </a>
+              <TiltCard3D maxTilt={4}>
+                <div className="dc-card">
+                  <OptimizedImage
+                    src={slide.image}
+                    alt={slide.alt}
+                    aspectRatio="16 / 9"
+                  />
+                  <div className="dc-card-body">
+                    <h3>{slide.title}</h3>
+                    <p>{slide.caption}</p>
+                    {slide.serviceSlug ? (
+                      <Link to={`/services/${slide.serviceSlug}`} className="dc-card-link">
+                        How We Do It <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                    ) : (
+                      <a
+                        href={getGeneralWhatsAppUrl()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="dc-card-link"
+                      >
+                        <MessageCircle size={15} aria-hidden="true" />
+                        Enquire on WhatsApp
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </TiltCard3D>
             </article>
           ))}
         </div>
@@ -98,10 +102,7 @@ function DesktopCarousel() {
 }
 
 function MobileCarousel() {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    loop: true,
-    align: 'center',
-  });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const onSelect = useCallback(() => {
@@ -129,23 +130,29 @@ function MobileCarousel() {
                 <OptimizedImage
                   src={slide.image}
                   alt={slide.alt}
-                  aspectRatio="768 / 922"
-                  dark
-                  objectPosition="top center"
-                  className="dc-card-media"
+                  aspectRatio="3 / 4"
                 />
                 <div className="dc-card-body">
                   <h3>{slide.title}</h3>
                   <p>{slide.caption}</p>
-                  <a
-                    href={getServiceWhatsAppUrl(slide.serviceQuery ?? slide.title)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-whatsapp btn-sm btn-full"
-                  >
-                    <MessageCircle size={15} aria-hidden="true" />
-                    WhatsApp Enquiry
-                  </a>
+                  {slide.serviceSlug ? (
+                    <Link
+                      to={`/services/${slide.serviceSlug}`}
+                      className="btn btn-primary btn-sm btn-full"
+                    >
+                      How We Do It <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  ) : (
+                    <a
+                      href={getGeneralWhatsAppUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-whatsapp btn-sm btn-full"
+                    >
+                      <MessageCircle size={15} aria-hidden="true" />
+                      WhatsApp Enquiry
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -190,17 +197,21 @@ function MobileCarousel() {
 
 export function DualCarousel() {
   return (
-    <section className="section section-navy dc-section" id="gallery">
+    <section className="section section-iris" id="gallery">
+      <div className="orb orb-coral" style={{ top: '-40px', right: '-60px' }} />
+      <div className="orb orb-blue" style={{ bottom: '-60px', left: '-40px' }} />
       <div className="container">
         <div className="section-heading centered">
-          <span className="section-eyebrow">
+          <span className="section-eyebrow violet">
             <Images size={14} aria-hidden="true" />
-            Repair Showcase
+            Inside Our Workshop
           </span>
-          <h2 className="section-title">Inside Sree RK Mobile Service</h2>
+          <h2 className="section-title">
+            Real Indian Repair Care, <span className="text-gradient-vivid">Up Close</span>
+          </h2>
           <p className="section-subtitle">
-            Explore our smartphone repair capabilities, advanced workshop tools, accessories and
-            real technician setup.
+            Browse our bright, well-equipped Tagarapuvalasa mobile service center across desktop
+            and mobile galleries.
           </p>
         </div>
 

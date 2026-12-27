@@ -1,0 +1,43 @@
+.tilt-3d {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  transform-style: preserve-3d;
+  transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
+  will-change: transform;
+  --mx: 50%;
+  --my: 0%;
+}
+
+.tilt-3d-inner {
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.tilt-3d-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0) 62%
+  );
+  transition: opacity 220ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .tilt-3d:hover .tilt-3d-sheen {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d {
+    transform: none !important;
+  }
+}

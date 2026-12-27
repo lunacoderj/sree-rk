@@ -7,7 +7,7 @@ interface MapSectionProps {
   heading?: string;
   description?: string;
   showWhatsApp?: boolean;
-  surface?: 'white' | 'ice' | 'lavender';
+  surface?: 'white' | 'sky' | 'iris' | 'sunrise' | 'mint';
 }
 
 export function MapSection({
@@ -18,6 +18,7 @@ export function MapSection({
 }: MapSectionProps) {
   return (
     <section className={`section section-${surface}`} id="location">
+      <div className="orb orb-blue" style={{ top: '-50px', right: '-40px' }} />
       <div className="container">
         <div className="map-grid">
           <div className="map-info">
