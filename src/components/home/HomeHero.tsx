@@ -103,26 +103,28 @@ export function HomeHero() {
               </div>
             </TiltCard3D>
 
-            <div className="bh-floating-card bh-fc-top animate-float">
-              <div className="bh-fc-icon gold">
-                <Award size={19} aria-hidden="true" />
+            <div className="bh-floating-row">
+              <div className="bh-floating-card">
+                <div className="bh-fc-icon gold">
+                  <Award size={19} aria-hidden="true" />
+                </div>
+                <div>
+                  <strong>Android Certified</strong>
+                  <span>5+ Years Experience</span>
+                </div>
               </div>
-              <div>
-                <strong>Android Certified</strong>
-                <span>5+ Years Experience</span>
-              </div>
-            </div>
 
-            <div className="bh-floating-card bh-fc-bottom">
-              <div className="bh-fc-thumb">
-                <img
-                  src="/images/shop/indian-customer-trust.webp"
-                  alt="Smiling Indian technician helping a happy customer"
-                />
-              </div>
-              <div>
-                <strong>Many Happy Customers</strong>
-                <span>Budget-Friendly Prices</span>
+              <div className="bh-floating-card">
+                <div className="bh-fc-thumb">
+                  <img
+                    src="/images/shop/indian-customer-trust.webp"
+                    alt="Smiling Indian technician helping a happy customer"
+                  />
+                </div>
+                <div>
+                  <strong>Many Happy Customers</strong>
+                  <span>Budget-Friendly Prices</span>
+                </div>
               </div>
             </div>
           </div>
